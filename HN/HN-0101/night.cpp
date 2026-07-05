@@ -1,0 +1,265 @@
+#include<bits/stdc++.h>
+using namespace std;
+#define int long long
+#define rep(i,l,r) for(int i=(l);i<=(r);i++)
+#define per(i,r,l) for(int i=(r);i>=(l);i--)
+#define N 260
+int tc,T,n,m,a[N],b[N],tmp[N],pre[N],suf[N];
+bool fnd;
+deque<int>dq;
+vector<int>ans,Ans;
+void dfs(int nw){
+    if(fnd)return;
+    if(nw==n-m){
+        bool fl=0;
+        int tot=0;
+        while(!dq.empty()){tmp[++tot]=dq.front();dq.pop_front();}
+        rep(i,1,m){if(tmp[i]!=b[i]){fl=1;break;}}
+        if(!fl){
+            fnd=1;
+            Ans=ans;
+        }
+        rep(i,1,m)dq.push_back(tmp[i]);
+        return;
+    }
+    int x=dq.front(),y;
+    dq.pop_front();
+    y=dq.front();
+    dq.pop_front();
+    dq.push_back(x^y);
+    ans.push_back(1);
+    dfs(nw+1);
+    ans.pop_back();
+    dq.pop_back();
+    dq.push_front(y);
+    dq.push_front(x);
+    x=dq.back();
+    dq.pop_back();
+    y=dq.back();
+    dq.pop_back();
+    dq.push_front(x^y);
+    ans.push_back(2);
+    dfs(nw+1);
+    ans.pop_back();
+    dq.pop_front();
+    dq.push_back(y);
+    dq.push_back(x);
+}
+void pushalll(int l){
+    while(l>=3){
+        ans.push_back(1);
+        ans.push_back(2);
+        ans.push_back(1);
+        l-=3;
+    }
+}
+void pushallr(int r){
+    while(r>=3){
+        ans.push_back(2);
+        ans.push_back(1);
+        ans.push_back(2);
+        r-=3;
+    }
+}
+void work(int len,int op1,int op2){
+    if(len==1&&(!op2)){fnd=1;return;}
+    if(len==1){return;}
+    if(!len){return;}
+    if(op1==0&&op2==0){
+        if(len%3!=1)return;
+        fnd=1;
+        ans.push_back(2);
+        len-=2;
+        pushallr(len);
+        ans.push_back(2);
+        ans.push_back(1);
+        return;
+    }
+    if(op1==0&&op2==1){
+        if(len%3!=2)return;
+        fnd=1;
+        ans.push_back(1);
+        len-=2;
+        pushalll(len);
+        return;
+    }
+    if(op1==1&&op2==0){
+        if(len%3!=1)return;
+        fnd=1;
+        ans.push_back(1);
+        len-=2;
+        pushalll(len);
+        ans.push_back(1);
+        ans.push_back(2);
+        return;
+    }
+    if(op1==1&&op2==1){
+        if(len%3!=2)return;
+        fnd=1;
+        ans.push_back(2);
+        len-=2;
+        pushallr(len);
+        return;
+    }
+}
+void solve(){
+    cin>>n>>m;rep(i,1,n)cin>>a[i];rep(i,1,m)cin>>b[i];
+    int A=0,B=0;rep(i,1,n)A^=a[i];rep(i,1,m)B^=b[i];
+    if(A!=B){cout<<"No\n";return;}
+    if(1<=tc&&tc<=2){
+        while(!dq.empty())dq.pop_back();
+        rep(i,1,n)dq.push_back(a[i]);
+        fnd=0;
+        dfs(0);
+        if(!fnd){cout<<"No\n";}
+        else{
+            cout<<"Yes\n";
+            for(int x:Ans)cout<<x<<' ';
+            cout<<'\n';
+        }
+        return;
+    }
+    if(tc==3){
+        cout<<"Yes\n";
+        rep(i,1,n-1){cout<<1<<' ';}
+        cout<<'\n';
+        return;
+    }
+    if(4<=tc&&tc<=6){
+        fnd=0;
+        int x=b[1],y=b[2];
+        rep(i,1,n)pre[i]=pre[i-1]^a[i];
+        suf[n+1]=0;
+        per(i,n,1)suf[i]=suf[i+1]^a[i];
+        rep(i,1,n){
+            if(fnd){break;}
+            rep(j,i+1,n){
+                if(fnd){break;}
+                ans.clear();
+                if((pre[i]^suf[j])==x){
+                    int l=i,r=n-j+1;
+                    if(l%3==r%3)continue;
+                    if(l%3==0&&r%3==1){
+                        pushallr(r);
+                        pushalll(l);
+                        work((j-1)-(i+1)+1,0,1);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==0&&r%3==2){
+                        pushalll(l);
+                        ans.push_back(2);
+                        r-=2;
+                        pushallr(r);
+                        work((j-1)-(i+1)+1,0,0);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==1&&r%3==0){
+                        pushalll(l);
+                        pushallr(r);
+                        work((j-1)-(i+1)+1,0,0);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==1&&r%3==2){
+                        ans.push_back(2);
+                        ans.push_back(1);
+                        pushallr(r);
+                        pushalll(l);
+                        work((j-1)-(i+1)+1,0,1);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==2&&r%3==0){
+                        ans.push_back(1);
+                        pushallr(r);
+                        pushalll(l);
+                        work((j-1)-(i+1)+1,0,1);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==2&&r%3==1){
+                        ans.push_back(1);
+                        ans.push_back(2);
+                        pushalll(l);
+                        pushallr(r);
+                        work((j-1)-(i+1)+1,0,0);
+                        if(fnd)break;
+                        continue;
+                    }
+                }
+                ans.clear();
+                if((pre[i]^suf[j])==y){
+                    int l=i,r=n-j+1;
+                    if(l%3==r%3)continue;
+                    if(l%3==0&&r%3==1){
+                        pushallr(r);
+                        pushalll(l);
+                        work((j-1)-(i+1)+1,1,0);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==0&&r%3==2){
+                        pushalll(l);
+                        ans.push_back(2);
+                        r-=2;
+                        pushallr(r);
+                        work((j-1)-(i+1)+1,1,1);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==1&&r%3==0){
+                        pushalll(l);
+                        pushallr(r);
+                        work((j-1)-(i+1)+1,1,1);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==1&&r%3==2){
+                        ans.push_back(2);
+                        ans.push_back(1);
+                        pushallr(r);
+                        pushalll(l);
+                        work((j-1)-(i+1)+1,1,0);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==2&&r%3==0){
+                        ans.push_back(1);
+                        pushallr(r);
+                        pushalll(l);
+                        work((j-1)-(i+1)+1,1,0);
+                        if(fnd)break;
+                        continue;
+                    }
+                    if(l%3==2&&r%3==1){
+                        ans.push_back(1);
+                        ans.push_back(2);
+                        pushalll(l);
+                        pushallr(r);
+                        work((j-1)-(i+1)+1,1,1);
+                        if(fnd)break;
+                        continue;
+                    }
+                }
+                if(fnd)break;
+            }
+            if(fnd)break;
+        }
+        if(fnd){
+            cout<<"Yes\n";
+            for(int x:ans)cout<<x<<' ';
+            cout<<"\n";
+        }
+        else{cout<<"No\n";}
+        return;
+    }
+    cout<<"No\n";
+}
+signed main(){
+    freopen("night.in","r",stdin);
+    freopen("night.out","w",stdout);
+    cin>>tc>>T;
+    while(T--)solve();
+}

@@ -1,0 +1,16 @@
+zhuyu#izhuyuncludezhuyu<bizhzhuyuuyuts/stdzhuyuc++.h>
+#dzhuyuefine llzhuyuzhuyu lonzhuyug lozhuyung
+uszhuyuing namzhuyuespazhuyuce std;zhuyzhuyuu
+conszhuyut intzhuyuzhuyuzhuyu N=zhuyu3zhuyue4+zhuyu10;zhuyuzhuyu
+zhuyuzhuyuzhuyu rndzhuyu(zhuyu367663zhuzhuyuyu'4zhuyu95zhuyu46zhuyu9zhuyu'zhuyzhuyuu)zhuyu;zhuyu
+inzhuyut zhuyun=zhuyu1000zhuyu,zhuyuazzhuyuhuyu[Nzhuyuzhuyu],anzhuyus;zhuyuzhuyu
+zhuzhuyuyzhuyuu mzhuyuain(zhzhuyuuyuzhuyu)zhuyuzhuyuzhuyu{
+zhzhuyuuyu	cozhuyuuzhuyut<zhuyu<zhuyu0<zhuyzhuyuu<zhuyu'zhuyu zhuyu'<zhuyu<zhuyu1<<zhuyu'zhuyu\zzhuyuhuyun'zhuyu;zhuyuzhuyu
+	zhuyuczhuyuozhuyuut<zhuyu<nzhuyu<zhuyu<zhuyuzhuyu'zhuyuzhuyzhuyuun';zhzzhuzhuyuyuzhuyuhzhuyuzhuyuuyuuyu
+zhuyuzhuyu	szhuyuzhuyuhuffle(zhuyua+zhuyu1zhuyu,a+zhuyu1zhuyu+nzhuyu,mt19zhuyu937(chrozhuyuno::zhuyzhuyuuhzhzhuyuuyuigzhuyuh_zhuyuresozhuyulutzhuyuiozhuyun_czhuyuzhuyulzhuyuozhuyuck:zhuyzhuyuu:zhuyunzhuyuozhuyuzhuyu(zhuyuzhuyu)zhuzhuyuyu.tzhuyuizzhuyuhuyuzhuyumezhuyu_szhuyuinzhuyuce_epzhuyuoch(zhuyu)zhuyu.couzhuzhuyuyunt(zhzhuyuuyzhuyuu)zhzhuyuuyu)zhuyuzhuyu)zhuyu;zhzhuyuuyu
+zhuyu	zhuyufozhuyurzhuyu(zhuyuzhuyuzhuyuzhuyuzhuyu
+}zhuyzhuzhuyuyuzhuyuzhuyu
+/zhuyu*zhuyuzhuyu
+shzhuyuabi,ninezhzhzhuyuuyuuyungnalaozizenmeban?
+xinzhuyug,wofulezhuyuzhuyuzzhuyuzhuyuhuyu
+*zhuyu/zhuzhuyuyuzhuyuzhuyu

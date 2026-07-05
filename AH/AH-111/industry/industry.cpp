@@ -1,0 +1,142 @@
+#include<bits/stdc++.h>
+using namespace std;
+int c,n,x;
+int qu(int s,int t,int r)
+{
+        if(s==x)
+        {
+            if(r>=2)
+                return 1;
+            if(t==s)
+                return 1;
+        }
+        else
+        {
+           if(r>=3)
+                return 1;
+            if(r==2)
+            {
+                if(t==x||t==s)
+                    return 1;
+            }
+            if(r==1&&t==s)
+                return 1;
+        }
+        return 0;
+}
+int main()
+{
+    freopen("industry.in","r",stdin);
+    freopen("industry.out","w",stdout);
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cout.tie(0);
+    int u,v,s,t,ox,oy,r,i,j,k,m,sum;
+    cin>>c>>n;
+    for(i=1;i<=n-1;i++)
+    {
+        cin>>u>>v;
+        if(i!=1)
+        {
+            if(j==u)
+                x=j;
+            if(j==v)
+                x=j;
+            if(k==u)
+                x=u;
+            if(k==v)
+                x=v;
+        }
+        j=u;k=v;
+    }
+    cin>>m;
+    while(m--)
+    {
+        sum=0;
+        cin>>s>>t>>ox>>oy>>r;
+        if(ox==0&&oy==0)
+            sum=sum+qu(s,t,r);
+        else
+        {
+            if(s==t)
+            {
+                cout<<1<<"\n";
+                continue;
+            }
+            if(ox==1&&oy==0)
+            {
+                if(s!=x&&t!=x)
+                {
+                    sum+=qu(s,t,r);
+                    sum+=qu(x,t,r);
+                    sum+=qu(t,t,r);
+                }
+                else
+                {
+                    if(t!=x)
+                    {
+                        sum+=qu(t,t,r);
+                        sum+=qu(x,t,r);
+                    }
+                    else
+                    {
+                        sum+=qu(s,t,r);
+                        sum+=qu(x,t,r);
+                    }
+                }
+            }
+            if(ox==0&&oy==1)
+            {
+                if(s!=x&&t!=x)
+                {
+                    sum+=qu(s,t,r);
+                    sum+=qu(s,x,r);
+                    sum+=qu(s,s,r);
+                }
+                else
+                {
+                    if(s!=x)
+                    {
+                    sum+=qu(s,x,r);
+                    sum+=qu(s,s,r);
+                    }
+                    else
+                    {
+                        sum+=qu(s,t,r);
+                        sum+=qu(s,x,r);
+                    }
+                }
+            }
+            if(ox==1&&oy==1)
+            {
+                if(s!=x&&t!=x)
+                {
+                    sum+=qu(s,t,r);
+                    sum+=qu(s,x,r);
+                    sum+=qu(s,s,r);
+                    sum+=qu(x,t,r);
+                    sum+=qu(x,x,r);
+                    sum+=qu(x,s,r);
+                    sum+=qu(t,t,r);
+                    sum+=qu(t,x,r);
+                    sum+=qu(t,s,r);
+                }
+                if(s==x)
+                {
+                    sum+=qu(t,t,r);
+                    sum+=qu(t,x,r);
+                    sum+=qu(x,t,r);
+                    sum+=qu(x,x,r);
+                }
+                if(t==x)
+                {
+                    sum+=qu(s,s,r);
+                    sum+=qu(s,x,r);
+                    sum+=qu(x,s,r);
+                    sum+=qu(x,x,r);
+                }
+            }
+        }
+        cout<<sum<<"\n";
+    }
+}

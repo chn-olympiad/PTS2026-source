@@ -1,0 +1,202 @@
+#include "perm.h"
+#include<bits/stdc++.h>
+using namespace std;
+const int N=3e4+10;
+void init(int c,int t)
+{
+	return;
+}
+int a[N],b[N],p[N],q[N],pos[N];
+bool vis[N];
+std::vector<int> perm(int n)
+{
+	int l,r,mid,x,y,z,nxt;
+	for(int i=1;i<=n;i++)
+	{
+		a[i]=b[i]=p[i]=q[i]=pos[i]=-1;
+		vis[i-1]=0;
+	}
+	l=1;
+	for(int i=n;i;i--)
+	{
+		p[i]=query(0,i-1);
+		if(p[i]==0)
+		{
+			l=i+1;
+			break;
+		}
+	}
+	a[l]=0;
+	vis[0]=1;
+	x=y=l;
+	if(x>1)
+	{
+		if(q[l]!=-1)
+		{
+			nxt=q[l];
+		}else
+		{
+			nxt=q[l]=query(l-1,n-1);
+		}
+	}
+	while(x>1)
+	{
+		l=1;r=x-1;
+		while(l<r)
+		{
+			mid=(l+r+1)/2;
+			if(q[mid]!=-1)
+			{
+				z=q[mid];
+			}else
+			{
+				z=q[mid]=query(mid-1,n-1);
+			}
+			if(z!=nxt)
+			{
+				l=mid;
+			}else
+			{
+				r=mid-1;
+			}
+		}
+		a[l]=nxt;
+		vis[nxt]=1;
+		x=l;
+		if(x==1)
+		{
+			break;
+		}
+		if(q[l]!=-1)
+		{
+			nxt=q[l];
+		}else
+		{
+			nxt=q[l]=query(l-1,n-1);
+		}
+	}
+	x=y;
+	if(x<n)
+	{
+		if(p[y]!=-1)
+		{
+			nxt=p[y];
+		}else
+		{
+			nxt=p[y]=query(0,y-1);
+		}
+	}
+	while(x<n)
+	{
+		l=x+1;r=n;
+		while(l<r)
+		{
+			mid=(l+r)/2;
+			if(p[mid]!=-1)
+			{
+				z=p[mid];
+			}else
+			{
+				z=p[mid]=query(0,mid-1);
+			}
+			if(z!=nxt)
+			{
+				r=mid;
+			}else
+			{
+				l=mid+1;
+			}
+		}
+		a[l]=nxt;
+		vis[nxt]=1;
+		x=l;
+		if(x==n)
+		{
+			break;
+		}
+		if(p[l]!=-1)
+		{
+			nxt=p[l];
+		}else
+		{
+			nxt=p[l]=query(0,l-1);
+		}
+	}
+	x=y=z=0;
+	for(int i=1;i<=n;i++)
+	{
+		if(a[i]!=-1)
+		{
+			b[++x]=a[i];
+			pos[a[i]]=i;
+			if(a[i]==0)
+			{
+				z=x;
+			}
+		}
+	}
+	l=z-1;r=z+1;
+	while(l>0&&r<=n)
+	{
+		if(b[l]<b[r])
+		{
+			for(int i=pos[b[l]]+1;i<pos[b[l+1]];i++)
+			{
+				while(vis[y])
+				{
+					y++;
+				}
+				a[i]=y;
+				vis[y]=1;
+				y++;
+			}
+			l--;
+		}else
+		{
+			for(int i=pos[b[r-1]]+1;i<pos[b[r]];i++)
+			{
+				while(vis[y])
+				{
+					y++;
+				}
+				a[i]=y;
+				vis[y]=1;
+				y++;
+			}
+			r++;
+		}
+	}
+	while(l>0)
+	{
+		for(int i=pos[b[l]]+1;i<pos[b[l+1]];i++)
+		{
+			while(vis[y])
+			{
+				y++;
+			}
+			a[i]=y;
+			vis[y]=1;
+			y++;
+		}
+		l--;
+	}
+	while(r<=n)
+	{
+		for(int i=pos[b[r-1]]+1;i<pos[b[r]];i++)
+		{
+			while(vis[y])
+			{
+				y++;
+			}
+			a[i]=y;
+			y++;
+		}
+		r++;
+	}
+	vector<int> ret;
+	for(int i=1;i<=n;i++)
+	{
+		ret.push_back(a[i]);
+	}
+	return ret;
+}

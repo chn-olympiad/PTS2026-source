@@ -1,0 +1,1 @@
+time all in T1 = T2, T3 0pts

@@ -1,0 +1,30 @@
+#include "countcountcountcuntcountcountcount"
+
+while 1:
+	print("""niggerniggerr, nigrnigr, nii~gger, Go work. niggerniggerr, nigrnigr, ngr ngr ngr ni~~ger""")
+	print("""hahaha小野猫，畏惧了吗hahaha""")
+	print("int int int int int int int int int int int int int int int int")
+	print("ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ll ")
+	print("""float float float float float float float float float float""")
+	print("__int128 __int128 __int128 __int128 __int128 __int128 __int128 ")
+	print("double double double double double double double double double ")
+	print("opengl opengl opengl opengl opengl opengl opengl opengl opengl ")
+	print("4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4 4x4")
+	print("LookAt LookAt LookAt LookAt LookAt LookAt LookAt LookAt LookAt ")
+	print("MatStack MatStack MatStack MatStack MatStack MatStack MatStack ")
+	print("Shader Shader Shader Shader Shader Shader Shader Shader Shader ")
+	print("Z-buffer Z-buffer Z-buffer Z-buffer Z-buffer Z-buffer Z-buffer ")
+	print("DepTest DepTest DepTest DepTest DepTest DepTest DepTest DepTest")
+	print("""liner liner liner liner liner liner liner liner liner liner""")
+	print("MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC MFC")
+	print("dialog dialog dialog dialog dialog dialog dialog dialog dialog ")
+	print("Controller Controller Controller Controller Controller Controller")
+	print("Static-text Static-text Static-text Static-text Static-text Static-text ")
+	print("Check-Box Check-Box Check-Box Check-Box Check-Box Check-Box Check-Box")
+	print("ratio ratio ratio ratio ratio ratio ratio ratio ratio ratio ratio ")
+	print("list list list list list list list list list list list list list ")
+	print("report report report report report report report report report ")
+	print("N - o - i太强了，快来和他赚钱吧！！")
+	print("孩子有钱没处花咋办，就来学OI!，学一学，再拿20W买个名额，哈哈哈，何愁花不出去恁，哈哈哈。。。哈哈哈.....")
+
+print("exit（-1）"); 

@@ -1,0 +1,92 @@
+#include"starmap.h"
+#include<cstdio>
+#include<vector>
+using namespace std;
+int i,j,cnt[600],mp[600][600],w,rr,s[600];
+vector<int> z;
+void init(int,int){return;}
+void starmap(int n,int m,int k,int,vector<int> u,vector<int> v)
+{
+	for(i=1;i<=n;i++)
+	cnt[i]=0;
+	for(i=0;i<m;i++)
+	{
+		cnt[u[i]]++;
+		cnt[v[i]]++;
+	}
+	if(k%4==2)
+	w=n*(n-1)/2;
+	else if(k%4==3)
+	{
+		w=0;
+		for(i=1;i<=n;i++)
+		if(cnt[i]%2==(n-1)%2)
+		cnt[i]=n-1;
+		else
+		cnt[i]=n-2;
+		for(i=1;i<=n;i++)
+		w=w+cnt[i];
+		w=w/2;
+	}
+	else if(k%4==0)
+	{
+		w=n*(n-1)/2;
+		if(w%2!=m%2)
+		w--;
+	}
+	else
+	{
+		w=0;
+		for(i=1;i<=n;i++)
+		if(cnt[i]%2==(n-1)%2)
+		cnt[i]=n-1;
+		else
+		cnt[i]=n-2;
+		for(i=1;i<=n;i++)
+		w=w+cnt[i];
+		w=w/2;
+		if(w%2!=m%2)
+		if(w==n*(n-1)/2)
+		w=w-3;
+		else
+		w--;
+	}
+	report(w);
+	if(k==3)
+	{
+		z.resize(3);
+		for(i=1;i<=n;i++)
+		for(j=1;j<=n;j++)
+		mp[i][j]=1;
+		for(i=1;i<=n;i++)
+		mp[i][i]=0;
+		for(i=0;i<m;i++)
+		{
+			mp[u[i]][v[i]]=0;
+			mp[v[i]][u[i]]=0;
+		}
+		for(i=1;i<=n;i++)
+		{
+			rr=0;
+			for(j=1;j<=n;j++)
+			if(mp[i][j]==1)
+			{
+				rr++;
+				s[rr]=j;
+			}
+			for(j=2;j<=rr;j=j+2)
+			{
+				z[0]=i;
+				z[1]=s[j-1];
+				z[2]=s[j];
+				invert(z);
+				mp[z[0]][z[1]]=!mp[z[0]][z[1]];
+				mp[z[0]][z[2]]=!mp[z[0]][z[2]];
+				mp[z[1]][z[0]]=!mp[z[1]][z[0]];
+				mp[z[1]][z[2]]=!mp[z[1]][z[2]];
+				mp[z[2]][z[0]]=!mp[z[2]][z[0]];
+				mp[z[2]][z[1]]=!mp[z[2]][z[1]];
+			}
+		}
+	}
+}

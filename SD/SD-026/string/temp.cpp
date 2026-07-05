@@ -1,0 +1,142 @@
+#include<bits/stdc++.h>
+using namespace std;
+bool MBG;
+#define vec vector
+#define pb push_back
+#define eb emplace_back
+#define SZ(a) ((int)((a).size()))
+#define all(a) (a).begin(),(a).end()
+#define pii pair<int,int>
+#define x first
+#define y second
+#define exc(e) if(e)continue;
+#define stop(e) if(e)break;
+#define ret(e) if(e)return;
+#define deb(v) cerr<<#v<<'='<<(v)<<"; "
+#define debl(v) cerr<<#v<<'='<<(v)<<";\n"
+#define inf ((long long)1.1e18)
+#define ll long long
+template<class T>bool Min(T &x,T y){return x>y?x=y,1:0;}
+template<class T>bool Max(T &x,T y){return x<y?x=y,1:0;}
+const int mod=998244353;
+void Add(int &x,int y){x=x+y<mod?x+y:x+y-mod;} 
+int fpm(int x,int y){int ans=1;for(;y;y>>=1,x=1ll*x*x%mod)if(y&1)ans=1ll*ans*x%mod;return ans;}
+int C;
+
+int n,k;
+string s;
+
+const int N=13010,K=2010,L=2000;
+int tot,tr[N][2],rgt[N];
+string str[N];
+int END;
+void Ins(int p){
+    int u=0;
+    for(int i=p;i<SZ(s);i++){
+        int c=s[i]-'0';
+        if(!tr[u][c])tr[u][c]=++tot,str[tr[u][c]]=str[u],str[tr[u][c]].pb(s[i]),rgt[tr[u][c]]=i;
+        u=tr[u][c];
+    }
+    if(!p)END=u;
+}
+int Find(string s){
+    int u=0;
+    for(auto ch:s){
+        int c=ch-'0';
+        if(!tr[u][c])return u;
+        u=tr[u][c];
+    }
+    return u;
+}
+int nex[N][2];
+int val[N];
+
+bitset<K> dp[2][N],ndp[2][N];
+
+
+array<int,3> from[2][N][K];
+bool from_w[2][N][K];
+
+void work(){
+    cin>>n>>k>>s;
+    if(s=="0"){
+        cout<<"Impossible\n";
+        return;
+    }
+    if(s=="00"){
+        if(k==1){
+            cout<<"Impossible\n";
+        }else{
+            for(int i=1;i<=k;i++)cout<<"0";
+            cout<<'\n';
+        }
+        return;
+    }
+    memset(tr,0,sizeof tr);
+    tot=0;
+    rgt[0]=-1;
+    for(int l=0;l<n;l++){
+        Ins(l);
+    }
+    for(int u=0;u<=tot;u++){
+        auto t=str[u];
+        for(int c=0;c<2;c++){
+            auto t2=to_string(c)+t;
+            nex[u][c]=Find(t2);
+        }
+        val[u]=0;
+        int l=0;
+        if(rgt[u]<n-1)t.pb(s[rgt[u]+1]^1);
+        while(l<SZ(t)&&s[l]==t[l])++l;
+        if(l<n&&t[l]<s[l])val[u]=-1;
+        else val[u]=min(n-1,l);
+    }
+    for(int f=0;f<2;f++){
+        for(int u=0;u<=tot;u++)dp[f][u].reset();
+    }
+    memset(dp,0,sizeof dp);
+    dp[0][0][0]=1;
+    for(int ans=1;ans<=L;ans++){
+        for(int f=0;f<2;f++){
+            for(int u=0;u<=tot;u++)ndp[f][u]=dp[f][u];
+        }
+        for(int f=0;f<2;f++){
+            for(int u=0;u<=tot;u++){
+                for(int c=0;c<2;c++){
+                    int v=nex[u][c];
+                    int k2=val[v]==-1?ans:val[v];
+                    int f2=f||v==END;
+
+                    auto D=dp[f][u]<<k2;
+                    D=D&~ndp[f2][v];
+                    for(int p=D._Find_first();p<=k;p=D._Find_next(p+1)){
+                        assert(ndp[f2][v][p]==0);
+                        ndp[f2][v][p]=1;
+                        from_w[f2][v][p]=c;
+                        from[f2][v][p]={f,u};
+                    }
+                    // ndp[f2][v]|=dp[f][u]<<k2;
+                }
+            }
+        }
+        for(int f=0;f<2;f++){
+            for(int u=0;u<=tot;u++)dp[f][u]=ndp[f][u];
+        }
+        for(int u=0;u<=tot;u++){
+            if(dp[1][u][k]){
+                cout<<ans<<'\n';
+                return;
+            }
+        }
+    }
+    cout<<"-1\n";
+
+}
+bool MED;
+signed main(){
+    // freopen(".in","r",stdin);
+    // freopen(".out","w",stdout);
+    ios::sync_with_stdio(0),cin.tie(0),cout.tie(0);
+    int T=1;cin>>C>>T;while(T--)work();
+    cerr<<"memory: "<<abs(&MBG-&MED)/1048576.0<<" MB;\n";
+}

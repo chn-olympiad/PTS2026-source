@@ -1,0 +1,145 @@
+#include<cstdio>
+using namespace std;
+int T,I,i,j,l,ll,n,k,s[300],t[300],f[4000],g[4000],fr[4000],gr[4000],val[4000],cnt;
+void getf(int x)
+{
+	int i;
+	if(fr[x]>0)
+	{
+		printf("1");
+		for(i=1;i<=fr[x];i++)
+		printf("0");
+		getf(x-val[fr[x]]);
+	}
+}
+void getg(int x)
+{
+	int i;
+	if(gr[x]>0)
+	{
+		for(i=1;i<=gr[x];i++)
+		printf("0");
+		printf("1");
+		getg(x-val[gr[x]]);
+	}
+	else
+	{
+		for(i=1;i<=-gr[x];i++)
+		printf("0");
+		getf(x-val[-gr[x]]);
+	}
+}
+int main()
+{
+	freopen("string.in","r",stdin);
+	freopen("string.out","w",stdout);
+	scanf("%*d%d",&T);
+	for(I=1;I<=T;I++)
+	{
+		scanf("%d%d",&n,&k);
+		for(i=1;i<=n;i++)
+		scanf("%1d",&s[i]);
+		for(i=1;i<=n;i++)
+		if(s[i]==1)
+		break;
+		if(i>n)
+		{
+			if(n==1)
+			{
+				printf("Impossible\n");
+				continue;
+			}
+			for(i=1;i<n;i++)
+			val[i]=val[i-1]+i;
+			for(i=n;i<=k;i++)
+			val[i]=val[i-1]+n-1;
+			for(i=0;i<=k;i++)
+			{
+				f[i]=1000000000;
+				g[i]=1000000000;
+			}
+			f[0]=0;
+			for(i=0;i<k;i++)
+			{
+				for(j=1;j<n;j++)
+				if(val[j]+i<=k)
+				{
+					if(f[val[j]+i]>f[i]+j+1)
+					{
+						f[val[j]+i]=f[i]+j+1;
+						fr[val[j]+i]=j;
+					}
+					if(g[val[j]+i]>g[i]+j+1)
+					{
+						g[val[j]+i]=g[i]+j+1;
+						gr[val[j]+i]=j;
+					}
+				}
+				for(j=n;j<=k;j++)
+				if(val[j]+i<=k)
+				{
+					if(g[val[j]+i]>f[i]+j)
+					{
+						g[val[j]+i]=f[i]+j;
+						gr[val[j]+i]=-j;
+					}
+					if(g[val[j]+i]>g[i]+j+1)
+					{
+						g[val[j]+i]=g[i]+j+1;
+						gr[val[j]+i]=j;
+					}
+				}
+			}
+			if(g[k]==1000000000)
+			{
+				printf("Impossible\n");
+				continue;
+			}
+			getg(k);
+			printf("\n");
+			continue;
+		}
+		for(i=n;i<=15;i++)
+		{
+			for(j=0;j<1<<i;j++)
+			{
+				for(l=1;l<=i;l++)
+				t[l]=j>>l-1&1;
+				for(l=1;l<=i-n+1;l++)
+				{
+					for(ll=1;ll<=n;ll++)
+					if(s[ll]!=t[l+ll-1])
+					break;
+					if(ll>n)
+					break;
+				}
+				if(l>i-n+1)
+				continue;
+				cnt=0;
+				for(l=1;l<=i;l++)
+				{
+					for(ll=1;ll<=n;ll++)
+					if(l+ll-1>i||s[ll]!=t[l+ll-1])
+					break;
+					cnt=cnt+ll-1;
+					if(ll>n)
+					cnt--;
+					else if(l+ll-1<=i&&t[l+ll-1]<s[ll])
+					cnt=cnt+i-l-ll+2;
+				}
+				if(cnt==k)
+				break;
+			}
+			if(j<1<<i)
+			break;
+		}
+		if(i<=15)
+		{
+			for(j=1;j<=i;j++)
+			printf("%d",t[j]);
+			printf("\n");
+		}
+		else
+		printf("Impossible\n");
+	}
+}

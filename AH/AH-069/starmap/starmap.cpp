@@ -1,0 +1,421 @@
+#include<bits/stdc++.h>
+#include "starmap.h"
+using namespace std;
+void init(int c, int t) {
+    return;
+}
+void starmap(int n, int m, int k, int p, std::vector<int> u,std::vector<int> v){
+    srand(time(0));
+    report(rand()%(n*(n+1)/2));
+}
+/*
+#include<bits/stdc++.h>
+using namespace std;
+int op,gj=6,fy=0,qian=100,yun=20,xue=50,li,ka,xsx=50;
+void ting(int x){
+	for(int i=1;i<=x*200000;i++)i--,i++;
+}
+void zhan(int X,int G,int F,int J){
+
+}
+void jieju(){
+
+}
+int main(){
+	srand(time(0));
+	cout<<"公主被恶龙抓走了，快来救救她！！！\n";
+	ting(3000);
+    system("clear");
+    cout<<"请选择你的角色。\n";
+    cout<<"1:勇士\n";
+    cout<<"2:幸运儿\n";
+    cout<<"3:富商\n";
+    cin>>op;
+    system("clear");
+    if(op==1){
+		cout<<"你有勇士之剑和勇士之甲\n";
+		gj=10;fy=5;
+	}
+	if(op==2){
+		cout<<"你很幸运！！！\n";
+		yun=10;
+	}
+	if(op==3){
+		cout<<"你很有钱！！！\n";
+		qian=200;
+	}
+	ting(2000);
+	while(1){
+		system("clear");
+		cout<<"1: 商店\n";
+		cout<<"2: 寻找公主\n";
+		cout<<"3: 打点小怪\n";
+		cout<<"4: 到处逛逛\n";
+		cout<<"5: 个人信息\n";
+		cin>>op;
+		system("clear");
+		if(op==1){
+			cout<<"1：护甲\n";
+			cout<<"2：武器\n";
+			cout<<"3：药品\n";
+			cin>>op;
+			system("clear");
+			if(op==1){
+				cout<<"1：铁甲 50\n";
+				cout<<"2：勇士之甲 100\n";
+				cout<<"3：钻甲 160\n";
+				cout<<"4：反甲 200\n";
+				cin>>op;
+				int o=1;
+				if(op==1&&qian>=50)fy=3,qian-=50,o=0;
+				if(op==2&&qian>=100)fy=5,qian-=100,o=0;
+				if(op==3&&qian>=120)fy=8,qian-=120,o=0;
+				if(op==4&&qian>=200)fy=7,qian-=200,o=0;
+				if(o)cout<<"没钱\n";
+				continue;
+			}
+			if(op==2){
+				cout<<"1：铁剑 50\n";
+				cout<<"2：勇士之剑 100\n";
+				cout<<"3：钻剑 160\n";
+				cout<<"4：神之剑 500\n";
+				cin>>op;
+				system("clear");
+				int o=1;
+				if(op==1&&qian>=50)gj=8,qian-=50,o=0;
+				if(op==2&&qian>=100)gj=10,qian-=100,o=0;
+				if(op==3&&qian>=120)gj=13,qian-=120,o=0;
+				if(op==4&&qian>=200)gj=25,qian-=200,o=0;
+				if(o)cout<<"没钱\n";
+				continue;
+			}
+			if(op==3){
+				cout<<"1：力量药水 100\n";
+				cout<<"2：抗性药水 100\n";
+				cout<<"3：回血药水 100\n";
+				cout<<"4：加血药水 200\n";
+				cin>>op;
+				int o=1;
+				if(op==1&&qian>=100)li+=2,qian-=100,o=0;
+				if(op==2&&qian>=100)ka+=2,qian-=100,o=0;
+				if(op==3&&qian>=100)xue=min(xue+30,xsx),qian-=100,o=0;
+				if(op==4&&qian>=200)xsx+=15,qian-=200,o=0;
+				if(o)cout<<"没钱\n";
+				continue;
+			}
+		}
+		if(op==2){
+			if(rand()%yun==0){
+				cout<<"大魔王不在，你带着公主回到了家\n";
+				ting(2000);
+				jieju();
+				return 0;
+			}
+			cout<<"大魔王看到了你，向你冲了过来\n";
+			ting(2000);
+			zhan(300,25,15,-1);
+			cout<<"你打败了大魔王，你带着公主回到了家\n";
+			jieju();
+		}
+		if(op==3){
+			cout<<"小怪\n";
+			ting(2000);
+			zhan(rand()%200,rand()%15,rand()%10,rand()%150);
+		}
+		if(op==4){
+			if(rand()%yun==0){
+				cout<<"你找到了宝箱！！！\n";
+				cout<<"金币 +"<<rand()%200+100<<"\n";
+				ting(2000);
+				continue;
+			}
+			if(rand()%yun<=2){
+				cout<<"一片魔法来了，你发现你进化了!!!\n";
+				li+=10;ka+=10;xue+=50;xsx+=50;
+				ting(2000);
+				continue;
+			}
+			if(rand()%yun==11){
+				cout<<"你踩到了陷阱\n";
+				return 0;
+			}
+			cout<<"无事发生\n";
+			ting(2000);
+		}
+		if(op==5){
+
+		}
+	}
+    return 0;
+}
+
+*/
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);
+//freopen("industry.cpp","r",stdin);

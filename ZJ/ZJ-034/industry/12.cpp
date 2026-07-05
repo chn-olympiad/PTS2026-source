@@ -1,0 +1,104 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+using ll = long long;
+using vi = vector < int >;
+using pii = pair < int, int >;
+#define pb push_back
+#define sz(x) ((int)(x).size())
+#define all(x) (x).begin(), (x).end()
+#define qio() cin.tie(0) -> sync_with_stdio(0)
+#define L(i, l, r) for (int i = l; i <= (int)(r); i++)
+#define R(i, r, l) for (int i = r; i >= (int)(l); i--)
+
+void FileIO() {
+	freopen("industry.in", "r", stdin);
+	freopen("industry.out", "w", stdout);
+}
+
+int testid;
+const int N = 1e5 + 5;
+
+int n, m;
+vi G[N];
+
+namespace test56 {
+	string str[N];
+	void dfs(int u, int f) {
+		int sons = 0;
+		vector < string > pool;
+		for (auto v : G[u]) if (v != f) {
+			dfs(v, u);
+			sons++;
+			pool.pb(str[v]);
+		}
+		sort(all(pool), greater < string >());
+		str[u] = "1";
+		for (auto x : pool) str[u] += x;
+		str[u] += '0';
+	}
+	int solve(int s, int t, int r) {
+		dfs(s, 0);
+		int rnk = 1;
+		L(i, 1, n) rnk += str[i] > str[t];
+		return rnk <= r;
+	}
+}
+
+const int LG = 17;
+int dep[N], fa[N];
+namespace LCA {
+	int dfn[N], dfc, rmq[LG][N];
+	int get(int x, int y) {
+		return dfn[x] < dfn[y] ? x : y;
+	}
+	void dfs(int u, int f) {
+		dep[u] = dep[f] + 1;
+		fa[u] = f;
+		rmq[0][dfn[u] = ++dfc] = f;
+		for (auto v : G[u]) if (v != f) {
+			dfs(v, u);
+		}
+	}
+	void init() {
+		dfs(1, 0);
+		L(i, 1, LG - 1) L(j, 1, n - (1 << i) + 1) {
+			rmq[i][j] = get(rmq[i - 1][j], rmq[i - 1][j + (1 << (i - 1))]);
+		}
+	}
+	int lca(int x, int y) {
+		if (x == y) return x;
+		if ((x = dfn[x]) > (y = dfn[y])) swap(x, y);
+		int w = __lg(y - x++);
+		return get(rmq[w][x], rmq[w][y - (1 << w) + 1]);
+	}
+}
+int dist(int x, int y) {
+	int lc = LCA::lca(x, y);
+	return dep[x] + dep[y] - dep[lc] - dep[fa[lc]];
+}
+
+int main() {
+	FileIO();
+	qio(), cin >> testid >> n;
+	L(i, 1, n - 1) {
+		int u, v;
+		cin >> u >> v;
+		G[u].pb(v);
+		G[v].pb(u);
+	}
+	cin >> m;
+	LCA::init();
+	for (int s, t, o0, o1, r; m--; ) {
+		cin >> s >> t >> o0 >> o1 >> r;
+		if (testid <= 6 && testid >= 5) {
+			cout << test56::solve(s, t, r) << '\n';
+			continue;
+		} else if (r == 1) {
+			if (o0 && o1) cout << dist(s, t) << '\n';
+			else if (o0 + o1 == 1) cout << 1 << '\n';
+			else cout << (s == t) << '\n';
+		}
+	}
+	return 0;
+}
